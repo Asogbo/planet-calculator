@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galactic Weight Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="glass-panel">
+            <h1>Calculate Weight on Other Planets</h1>
+            <div class="input-section">
+                <input type="text" placeholder="Enter Mass (kg)" id="inp1">
+                <select name="" id="planetSelect">
+                    <option value="" disabled selected>Select Planet</option>
+                    <option value="9.81">Earth</option>
+                    <option value="24.79">Jupiter</option>
+                    <option value="3.71">Mars</option>
+                    <option value="8.69">Uranus</option>
+                    <option value="0.62">Pluto</option>
+                    <option value="3.7">Mercury</option>
+                    <option value="11.15">Neptune</option>
+                    <option value="10.44">Saturn</option>
+                    <option value="8.87">Venus</option>
+                </select>
+                <button onclick="calculate()">Calculate Weight</button>
+            </div>
+            <div class="result-section">
+                <div class="planet-display">
+                    <img src="" alt="" id="imgTag">
+                </div>
+                <div class="result-box">
+                    <p id="results"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+<script>
+    let input = document.getElementById('inp1')
+    let images = document.getElementById('imgTag')
+    let planets = document.getElementById('planetSelect')
+    let finalResult = document.getElementById('results')
+    let imagess = [
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkDlfdROjbR6bAHIwp3Wgp4tcRMLPNYl5r_w&s',
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD73xhUscCs3DKRGrD6hqiJGcPTGK92BKdtg&s',
+        'https://pngimg.com/d/mars_planet_PNG38.png',
+        'https://wallpapers.com/images/featured/uranus-png-xgv7ldt8qs5xkt45.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/9/94/Pluto-transparent.png',
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJVYXGGxYiYEb7DHhq6YEMYHEOn6nsrWo1GQ&s',
+        'https://static.vecteezy.com/system/resources/thumbnails/042/382/210/small/ai-generated-realistic-neptune-planet-isolated-image-free-png.png',
+        'https://c4.wallpaperflare.com/wallpaper/101/467/729/saturn-black-planet-hd-wallpaper-preview.jpg',
+        'https://toppng.com/uploads/preview/free-download-venus-planet-clipart-planet-betelgeuse-venus-planet-cut-out-11563046056oblas9xgc5.png',
+    ]
+    function calculate() {
+        let input1 = input.value.trim()
+        let gravity = planets.value
+        let result = input1 * gravity
+        let name = planets.options[planets.selectedIndex].text;
+        if (!input1) {
+            alert('kindly input a value')
+            return
+        } else if (isNaN(input1)) {
+            alert('kindly input a numerical value')
+            return
+        } else if (input1 < 0) {
+            alert('Mass cannot be less than 0')
+            return
+        } else if (gravity === "") {
+            alert('please select a planet')
+            return
+        } else if (name === "Earth") {
+            images.src = imagess[0];
+            finalResult.innerHTML = `the object weight on planet <b><i>${name}</i></b> is ${result}N`
+        } else if (name === "Jupiter") {
+            images.src = imagess[1];
+            finalResult.innerHTML = `the object weight on planet <b><i>${name}</i></b> is ${result}N`
+        } else if (name === "Mars") {
+            images.src = imagess[2];
+            finalResult.innerHTML = `the object weight on planet <b><i>${name}</i></b> is ${result}N`
+        } else if (name === "Uranus") {
+            images.src = imagess[3];
+            finalResult.innerHTML = `the object weight on planet <b><i>${name}</i></b> is ${result}N`
+        } else if (name === "Pluto") {
+            images.src = imagess[4];
+            finalResult.innerHTML = `the object weight on planet <b><i>${name}</i></b> is ${result}N`
+        } else if (name === "Mercury") {
+            images.src = imagess[5];
+            finalResult.innerHTML = `the object weight on planet <b><i>${name}</i></b> is ${result}N`
+        } else if (name === "Neptune") {
+            images.src = imagess[6];
+            finalResult.innerHTML = `the object weight on planet <b><i>${name}</i></b> is ${result}N`
+        } else if (name === "Saturn") {
+            images.src = imagess[7];
+            finalResult.innerHTML = `the object weight on planet <b><i>${name}</i></b> is ${result}N`
+        } else if (name === "Venus") {
+            images.src = imagess[8];
+            finalResult.innerHTML = `the object weight on planet <b><i>${name}</i></b> is ${result}N`
+        } else {
+            finalResult.innerHTML = `the object weight on planet <b><i>${name}</i></b> is ${result}N`
+        }
+    }
+</script>
